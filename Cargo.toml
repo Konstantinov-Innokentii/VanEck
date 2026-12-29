@@ -1,0 +1,59 @@
+[package]
+name = "vaneck"
+version = "0.1.0"
+edition = "2024"
+rust-version = "1.89"
+description = "Tells Claude Code and Codex which parts of their output you were reading"
+publish = false
+
+[lib]
+name = "vaneck"
+
+[[bin]]
+name = "VanEck"
+path = "src/main.rs"
+
+[[bin]]
+name = "compile-model"
+path = "src/bin/compile_model.rs"
+
+[dependencies]
+anyhow = "1"
+jsonc-parser = { version = "0.34", features = ["cst", "serde_json"] }
+memchr = "2"
+pulldown-cmark = { version = "0.13", default-features = false }
+scraper = { version = "0.29", default-features = false }
+serde = { version = "1", features = ["derive"] }
+serde_json = { version = "1", features = ["preserve_order"] }
+
+block2 = "0.6"
+dispatch2 = "0.3"
+objc2 = "0.6"
+objc2-app-kit = "0.3"
+objc2-av-foundation = "0.3"
+objc2-core-foundation = "0.3"
+objc2-core-graphics = "0.3"
+objc2-core-media = "0.3"
+objc2-core-ml = "0.3"
+objc2-core-video = "0.3"
+objc2-foundation = "0.3"
+objc2-io-kit = { version = "0.3", features = ["hid"] }
+objc2-quartz-core = "0.3"
+objc2-screen-capture-kit = "0.3"
+objc2-vision = "0.3"
+
+[dev-dependencies]
+tempfile = "3"
+
+[profile.release]
+lto = "thin"
+strip = "symbols"
+
+# The bindings are large; optimise them once so tests run quickly.
+[profile.dev.package."*"]
+opt-level = 1
+
+[[test]]
+name = "reading"
+# Windows need the main thread, which the standard harness keeps for itself.
+harness = false

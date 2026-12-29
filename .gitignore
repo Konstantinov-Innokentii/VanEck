@@ -1,0 +1,6 @@
+/build/
+/target/
+/*.app/
+/reports/
+/research_notes/
+.DS_Store
